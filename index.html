@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102f31"><link rel="manifest" href="app.webmanifest">
+<title>BoardPilot · 零件倉庫</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f3f6f3;color:#123535;font:16px/1.55 system-ui;max-width:620px;padding:18px}
+header,article,form{padding:20px;border-radius:20px;background:white;margin:12px 0}
+header{background:#102f31;color:white;background-image:radial-gradient(#ffffff15 1px,transparent 1px);background-size:14px 14px}
+b{letter-spacing:1px}header b{color:#bcf694}h1{font-size:30px;margin:16px 0}
+button,input,select{border:1px solid #cbd9d3;font:inherit;color:inherit;border-radius:12px;min-height:48px;padding:10px;background:white;width:100%;min-width:0;margin:4px 0 10px}
+button{cursor:pointer;font-weight:650;color:#103632;border:0;background:#e0eeea}
+button:disabled{opacity:.55}.primary{background:#bcf694}header button{background:#2e5151;color:white;margin-bottom:0}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+small,p{font-size:14px;color:#526c68}article{overflow-wrap:anywhere}img{max-width:100%;max-height:200px;border-radius:12px}article img{float:left;width:64px;height:64px;object-fit:cover;margin-right:12px}article{display:flow-root}strong{float:right;color:#087963}
+h2{font-size:20px}#manual{background:none;text-decoration:underline}#status{color:#a32b12}
+</style>
+<header><b>▣　BoardPilot</b><span style="float:right">本機庫存</span>
+<h1 id="total">讀取中…</h1>
+<div class="row"><button class="primary" id="shoot">◎　拍照入庫</button><button id="choose">選擇照片</button></div></header>
+<input hidden type="file" accept="image/*" capture="environment" id="camera"><input hidden type="file" accept="image/*" id="album">
+<button id="manual">＋ 手動新增</button>
+<div id="status" role="alert"></div>
+<form id="entry" hidden>
+<b>入庫核對</b><p><img id="preview" alt="入庫照片" hidden></p>
+<p id="hint" role="status"></p><div id="choices"></div>
+<p>晶片刻字無法確定板型。只算手上的實體，板載晶片不另計。</p>
+<label>類別<select id="kind" required><option value="">請選擇</option><option>板子</option><option>模組</option><option>晶片</option><option>其他</option></select></label>
+<label>確認型號<input id="model" required maxlength="100" pattern=".*\S.*"></label>
+<label>基本規格<input id="spec" maxlength="250" placeholder="依資料表填寫電壓、記憶體等"></label>
+<div class="row"><label>實體件數<input id="qty" type="number" inputmode="numeric" min="1" max="999999" required value="1"></label><label>儲位<input id="slot" required maxlength="80" pattern=".*\S.*" placeholder="如 A-01"></label></div>
+<div class="row"><button id="cancel" type="button">取消</button><button class="primary" id="save">確認入庫</button></div>
+</form>
+<input id="query" type="search" aria-label="搜尋庫存" placeholder="搜尋型號、類別、規格或儲位">
+<section id="list"></section>
+<h2>本機備份</h2>
+<div class="row"><button id="backup">匯出 JSON</button><button id="restore">還原 JSON</button></div>
+<input type="file" hidden id="json" accept=".json,application/json">
+<small>備份包含照片縮圖及全部庫存，請妥善保管。Safari 與主畫面 App 可能分開儲存。清除網站資料會移除庫存，請先匯出。</small>
+<script src="ocr/tesseract.min.js"></script><script src="app.js"></script></html>
